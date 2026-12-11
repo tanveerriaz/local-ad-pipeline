@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# your own ads: project files, state, renders and music stay local
+projects/
+*.state.json
+*_music/
+*.mp4
+*.wav
+*.jpg
+!docs/*.jpg

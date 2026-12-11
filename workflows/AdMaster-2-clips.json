@@ -1,0 +1,738 @@
+{
+ "last_node_id": 102,
+ "last_link_id": 13,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "Note",
+   "pos": [
+    20,
+    -240
+   ],
+   "size": [
+    620,
+    180
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "widgets_values": [
+    "AdMaster 2 - clips (LTX-2.3 MLX q8 distilled). FINAL: 448x768, 73 f. DRAFT toggle: set width 320, height 576, frames 49 (about a third of the time) or run: run.py PROJECT.json clips --draft. FLF branch (bottom): first + last still for contact actions (a hand setting a cup down, a handshake); set flf in the project JSON. Bypass (Ctrl+B) groups you do not need."
+   ]
+  },
+  {
+   "id": 1,
+   "type": "LTX2MLXModelLoader",
+   "pos": [
+    20,
+    0
+   ],
+   "size": [
+    400,
+    160
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "links": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LTX2MLXModelLoader"
+   },
+   "widgets_values": [
+    "dgrauet/ltx-2.3-mlx-q8",
+    "distilled",
+    false,
+    "<path to your local ltx-2.3-mlx-q8 snapshot folder>"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    0
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s1.png",
+    "image"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    0
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 1
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 6
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "<motion prompt: shot size, one clear action, camera move, sound>. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "example/clip_s1"
+   ],
+   "title": "Clip s1"
+  },
+  {
+   "id": 12,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    360
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s2.png",
+    "image"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    360
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 2
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "<motion prompt: shot size, one clear action, camera move, sound>. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "example/clip_s2"
+   ],
+   "title": "Clip s2"
+  },
+  {
+   "id": 14,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    720
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s3.png",
+    "image"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    720
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 3
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "<motion prompt: shot size, one clear action, camera move, sound>. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "example/clip_s3"
+   ],
+   "title": "Clip s3"
+  },
+  {
+   "id": 16,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    1080
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s4.png",
+    "image"
+   ]
+  },
+  {
+   "id": 17,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    1080
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 4
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "<motion prompt: shot size, one clear action, camera move, sound>. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "example/clip_s4"
+   ],
+   "title": "Clip s4"
+  },
+  {
+   "id": 18,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    1440
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s5.png",
+    "image"
+   ]
+  },
+  {
+   "id": 19,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    1440
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 5
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "<motion prompt: shot size, one clear action, camera move, sound>. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "example/clip_s5"
+   ],
+   "title": "Clip s5"
+  },
+  {
+   "id": 100,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    1860
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s4.png",
+    "image"
+   ],
+   "title": "FLF first frame"
+  },
+  {
+   "id": 101,
+   "type": "LoadImage",
+   "pos": [
+    460,
+    2220
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null,
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example_s4.png",
+    "image"
+   ],
+   "title": "FLF last frame"
+  },
+  {
+   "id": 102,
+   "type": "LTX2MLXGenerate",
+   "pos": [
+    800,
+    1860
+   ],
+   "size": [
+    520,
+    330
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "pipeline",
+     "type": "LTX2MLX_PIPELINE",
+     "link": 13
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 11
+    },
+    {
+     "name": "last_image",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "LTX2MLXGenerate"
+   },
+   "widgets_values": [
+    "Contact action between the two anchor frames, e.g. the hand sets the cup down until it rests on the table. The camera remains static.",
+    768,
+    448,
+    73,
+    42,
+    "fixed",
+    3,
+    24,
+    "admaster/flf_clip"
+   ],
+   "title": "FLF action clip"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   11,
+   0,
+   "LTX2MLX_PIPELINE"
+  ],
+  [
+   6,
+   10,
+   0,
+   11,
+   1,
+   "IMAGE"
+  ],
+  [
+   2,
+   1,
+   0,
+   13,
+   0,
+   "LTX2MLX_PIPELINE"
+  ],
+  [
+   7,
+   12,
+   0,
+   13,
+   1,
+   "IMAGE"
+  ],
+  [
+   3,
+   1,
+   0,
+   15,
+   0,
+   "LTX2MLX_PIPELINE"
+  ],
+  [
+   8,
+   14,
+   0,
+   15,
+   1,
+   "IMAGE"
+  ],
+  [
+   4,
+   1,
+   0,
+   17,
+   0,
+   "LTX2MLX_PIPELINE"
+  ],
+  [
+   9,
+   16,
+   0,
+   17,
+   1,
+   "IMAGE"
+  ],
+  [
+   5,
+   1,
+   0,
+   19,
+   0,
+   "LTX2MLX_PIPELINE"
+  ],
+  [
+   10,
+   18,
+   0,
+   19,
+   1,
+   "IMAGE"
+  ],
+  [
+   11,
+   100,
+   0,
+   102,
+   1,
+   "IMAGE"
+  ],
+  [
+   12,
+   101,
+   0,
+   102,
+   2,
+   "IMAGE"
+  ],
+  [
+   13,
+   1,
+   0,
+   102,
+   0,
+   "LTX2MLX_PIPELINE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

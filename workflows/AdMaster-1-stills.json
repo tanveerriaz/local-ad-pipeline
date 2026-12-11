@@ -1,0 +1,441 @@
+{
+ "last_node_id": 99,
+ "last_link_id": 5,
+ "nodes": [
+  {
+   "id": 99,
+   "type": "Note",
+   "pos": [
+    20,
+    -240
+   ],
+   "size": [
+    620,
+    180
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {},
+   "widgets_values": [
+    "AdMaster 1 - stills. One MfluxImage (Z-Image Turbo or klein, MLX) + SaveImage per shot; 576x1024, 8 steps. Driver: python3 run.py PROJECT.json stills (writes a contact sheet; approve it before clips). Keep character wording identical in every prompt; avoid visible signage or brand words."
+   ]
+  },
+  {
+   "id": 1,
+   "type": "MfluxImage",
+   "pos": [
+    20,
+    0
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MfluxImage"
+   },
+   "widgets_values": [
+    "z-image-turbo (mflux q4)",
+    "<still prompt: shot size, subject (paste the exact character wording), setting, look line>. No text, no logos.",
+    576,
+    1024,
+    8,
+    42,
+    "fixed"
+   ],
+   "title": "Still s1"
+  },
+  {
+   "id": 2,
+   "type": "SaveImage",
+   "pos": [
+    580,
+    0
+   ],
+   "size": [
+    260,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 1
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "example/still_s1"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "MfluxImage",
+   "pos": [
+    20,
+    330
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MfluxImage"
+   },
+   "widgets_values": [
+    "z-image-turbo (mflux q4)",
+    "<still prompt: shot size, subject (paste the exact character wording), setting, look line>. No text, no logos.",
+    576,
+    1024,
+    8,
+    42,
+    "fixed"
+   ],
+   "title": "Still s2"
+  },
+  {
+   "id": 4,
+   "type": "SaveImage",
+   "pos": [
+    580,
+    330
+   ],
+   "size": [
+    260,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "example/still_s2"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "MfluxImage",
+   "pos": [
+    20,
+    660
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MfluxImage"
+   },
+   "widgets_values": [
+    "z-image-turbo (mflux q4)",
+    "<still prompt: shot size, subject (paste the exact character wording), setting, look line>. No text, no logos.",
+    576,
+    1024,
+    8,
+    42,
+    "fixed"
+   ],
+   "title": "Still s3"
+  },
+  {
+   "id": 6,
+   "type": "SaveImage",
+   "pos": [
+    580,
+    660
+   ],
+   "size": [
+    260,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 3
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "example/still_s3"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "MfluxImage",
+   "pos": [
+    20,
+    990
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MfluxImage"
+   },
+   "widgets_values": [
+    "z-image-turbo (mflux q4)",
+    "<still prompt: shot size, subject (paste the exact character wording), setting, look line>. No text, no logos.",
+    576,
+    1024,
+    8,
+    42,
+    "fixed"
+   ],
+   "title": "Still s4"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    580,
+    990
+   ],
+   "size": [
+    260,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 4
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "example/still_s4"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "MfluxImage",
+   "pos": [
+    20,
+    1320
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MfluxImage"
+   },
+   "widgets_values": [
+    "z-image-turbo (mflux q4)",
+    "<still prompt: shot size, subject (paste the exact character wording), setting, look line>. No text, no logos.",
+    576,
+    1024,
+    8,
+    42,
+    "fixed"
+   ],
+   "title": "Still s5"
+  },
+  {
+   "id": 10,
+   "type": "SaveImage",
+   "pos": [
+    580,
+    1320
+   ],
+   "size": [
+    260,
+    300
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 5
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "example/still_s5"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   3,
+   0,
+   4,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   5,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   5,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

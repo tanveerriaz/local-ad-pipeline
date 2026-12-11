@@ -1,0 +1,30 @@
+{
+ "name": "bakery_morning",
+ "characters": "Baker: a woman in her forties with short grey curly hair, round tortoiseshell glasses, a flour-dusted navy apron over a white linen shirt. Setting: a small neighbourhood bakery at dawn, pale oak shelves, a stone counter, wicker baskets of bread, a large window with soft blue morning light, no signage, no readable letters.",
+ "look": "Cinematic 35mm photograph, soft dawn window light with warm tungsten fill, shallow depth of field, gentle film grain, natural colours, no text, no logos.",
+ "stills": {"model": "z-image-turbo (mflux q4)", "w": 576, "h": 1024, "steps": 8},
+ "fps": 24,
+ "duration": 12,
+ "width": 1080,
+ "height": 1920,
+ "lufs": -14,
+ "upscaler": "RealESRGAN_x2plus.pth",
+ "auditor_model": "qwen3-vl:8b-instruct",
+ "overlay_html": "examples/overlay/overlay.html",
+ "music": {"caption": "Warm acoustic folk instrumental, fingerpicked guitar, soft brushed drums, light glockenspiel, hopeful morning mood", "bpm": 96, "seed": 11, "path": null},
+ "shots": [
+  {"id": "s1",
+   "still": "Close-up of the baker's flour-dusted hands folding a round of bread dough on a stone counter, a cloud of flour in the window light.",
+   "motion": "Close-up. The hands press and fold the dough twice, flour drifting up through the light. The camera remains static. Soft thud of dough, quiet room tone.",
+   "seed": 42, "beats": 4, "trim_start": 2},
+  {"id": "s2",
+   "still": "Medium shot. A woman in her forties with short grey curly hair, round tortoiseshell glasses, a flour-dusted navy apron over a white linen shirt slides a wooden peel of golden loaves out of a brick oven, steam rising.",
+   "motion": "Medium shot. The baker pulls the peel out of the oven and steam rolls off the golden loaves; she smiles at them. The camera slowly pushes in. Oven door creak, crackle of crust.",
+   "seed": 42, "beats": 4, "trim_start": 2},
+  {"id": "s3",
+   "still": "Close-up of a hand holding a warm round loaf just above a wicker basket on a stone counter, window light behind.",
+   "motion": "Close-up. The hand lowers the loaf until it rests in the basket, then lets go. The camera remains static. A soft rustle of wicker.",
+   "flf": "Close-up of a warm round loaf resting in a wicker basket on a stone counter, the hand just lifted away, window light behind.",
+   "seed": 42, "beats": 4, "trim_start": 2}
+ ]
+}

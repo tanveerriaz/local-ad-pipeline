@@ -22,7 +22,7 @@
     "Node name for S&R": "Note"
    },
    "widgets_values": [
-    "AdMaster 4 - finish. Clips -> ImageFromBatch trims on the music beat grid -> RealESRGAN x2plus -> lanczos 1080x1920 center crop -> ImageBatch -> HTML/SVG Overlay (Playwright; all text, logos and end card live in the HTML, which exposes window.seek(t)) -> LoadAudio (-14 LUFS master from run.py music) -> CreateVideo -> SaveVideo. Driver: run.py PROJECT.json finish."
+    "AdMaster 3 - finish. Clips -> ImageFromBatch trims on the music beat grid -> RealESRGAN x2plus -> lanczos 1080x1920 center crop -> ImageBatch -> HTML/SVG Overlay (Playwright; all text, logos and end card live in the HTML, which exposes window.seek(t)) -> LoadAudio (-14 LUFS master from run.py music) -> CreateVideo -> SaveVideo. Driver: run.py PROJECT.json finish."
    ]
   },
   {

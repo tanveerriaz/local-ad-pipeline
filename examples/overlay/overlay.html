@@ -2,27 +2,48 @@
 <!-- Overlay for the HtmlSvgOverlay node. The node renders this page frame by frame on a transparent
      background and composites it over the clips. The page must expose window.seek(t) (seconds).
      All text, marks and the end card live here: the video model never draws text.
-     Timing for examples/example_project.json: 3 shots x 4 beats at 96 BPM = 7.5 s of footage, then the end card. -->
+     Timing for examples/example_project.json: 5 shots x 4 beats at about 96 BPM = 12.5 s, then the end card.
+     If your music measures a different BPM, change --beat (60 / BPM) below. -->
 <html><head><meta charset="utf-8"><style>
+  :root { --beat: 0.627s; --shot: calc(var(--beat) * 4); --end: calc(var(--shot) * 5); }
   html, body { margin: 0; width: 1080px; height: 1920px; background: transparent; overflow: hidden;
-               font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
-  * { animation-play-state: paused !important; }
-  .title { position: absolute; left: 96px; bottom: 300px; color: #fff; font-size: 92px; font-weight: 800;
-           line-height: 1.02; letter-spacing: -2px; text-shadow: 0 4px 24px rgba(0,0,0,.35);
-           animation: rise .6s cubic-bezier(.2,.8,.2,1) 1s both, out .3s ease-in 3.6s forwards; }
-  .end { position: absolute; inset: 0; background: #f4efe6; display: flex; flex-direction: column;
-         align-items: center; justify-content: center; gap: 24px; color: #1d1b18;
-         animation: fade .4s ease 7.4s both; }
-  .end h1 { margin: 0; font-size: 110px; letter-spacing: -3px; }
-  .end p  { margin: 0; font-size: 44px; opacity: .7; }
-  .line { width: 0; height: 6px; background: #c8742a; animation: draw .6s ease-out 7.8s both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(40px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-  @keyframes out  { to { opacity: 0; } }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes draw { from { width: 0; } to { width: 320px; } }
+               font-family: "Avenir Next", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  * { animation-play-state: paused !important; box-sizing: border-box; }
+
+  .scrim { position: absolute; inset: 0 0 auto 0; height: 760px;
+           background: linear-gradient(rgba(5,28,23,.5), rgba(5,28,23,.34) 45%, rgba(5,28,23,0)); }
+  .label { position: absolute; top: 168px; left: 0; width: 100%; text-align: center; color: #fff;
+           --in: calc(var(--shot) * var(--n) + .12s); --out: calc(var(--shot) * (var(--n) + 1) - .12s);
+           animation: rise .45s cubic-bezier(.2,.8,.2,1) var(--in) both, out .1s linear var(--out) forwards; }
+  .label span { display: block; font-size: 46px; font-weight: 600; letter-spacing: 6px; color: #ffd98a; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .label b { display: block; margin-top: 2px; font-size: 112px; font-weight: 700; line-height: 1.1; letter-spacing: -3px;
+             text-shadow: 0 3px 26px rgba(0,0,0,.55); }
+
+  /* end card: three shophouse colours rise, then the cream card settles over them */
+  .bar { position: absolute; bottom: 0; width: 360px; height: 1920px; transform-origin: bottom;
+         animation: grow .42s cubic-bezier(.3,.9,.3,1) calc(var(--end) - .12s + var(--i) * .07s) both; }
+  .card { position: absolute; left: 0; right: 0; bottom: 0; height: 1560px; background: #fbf3e4; color: #0d3b2f;
+          border-radius: 540px 540px 0 0; display: flex; flex-direction: column; align-items: center; padding-top: 560px;
+          animation: slide .5s cubic-bezier(.2,.9,.2,1) calc(var(--end) + .2s) both; }
+  .card h1 { margin: 0; font-size: 176px; font-weight: 700; letter-spacing: -7px; line-height: 1; }
+  .card p  { margin: 36px 0 0; font-size: 52px; font-weight: 500; }
+  .card small { position: absolute; bottom: 150px; font-size: 34px; font-weight: 500; opacity: .75; }
+
+  @keyframes rise  { from { opacity: 0; transform: translateY(36px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes out   { to { opacity: 0; } }
+  @keyframes grow  { from { transform: scaleY(0); } to { transform: none; } }
+  @keyframes slide { from { transform: translateY(1600px); } to { transform: none; } }
 </style></head><body>
-  <div class="title">Baked<br>before sunrise.</div>
-  <div class="end"><h1>Your Bakery</h1><div class="line"></div><p>Open daily from 6 am</p></div>
+  <div class="scrim"></div>
+  <div class="label" style="--n:0"><span>7:00 AM</span><b>Good morning</b></div>
+  <div class="label" style="--n:1"><span>7:30 AM</span><b>Kopi</b></div>
+  <div class="label" style="--n:2"><span>8:00 AM</span><b>Kaya toast</b></div>
+  <div class="label" style="--n:3"><span>7:00 PM</span><b>Satay</b></div>
+  <div class="label" style="--n:4"><span>7:30 PM</span><b>Good company</b></div>
+  <div class="bar" style="left:0;background:#8ccbb8;--i:0"></div>
+  <div class="bar" style="left:360px;background:#f08a78;--i:1"></div>
+  <div class="bar" style="left:720px;background:#f2cf6b;--i:2"></div>
+  <div class="card"><h1>Singapore</h1><p>From first kopi to last light.</p><small>Made with AI on one Mac</small></div>
 <script>
   window.seek = t => document.getAnimations().forEach(a => { a.currentTime = t * 1000; });
   window.seek(0);

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""AdMaster driver: one project JSON -> stills -> clips (draft/final, FLF) -> audit + reroll -> music -> finish,
-all through the ComfyUI HTTP API (nodes: MfluxImage, LTX2MLX*, ClipAuditor, HtmlSvgOverlay + core).
-Usage:  python3 run.py PROJECT.json stills | clips [--draft] [--only s1,s2] | audit [--tries 2] [--only ..] [--video s4=/path.mp4]
+"""AdMaster driver: one project JSON -> stills -> clips (draft/final, FLF) -> music -> finish,
+all through the ComfyUI HTTP API (nodes: MfluxImage, LTX2MLX*, HtmlSvgOverlay + core).
+Run it with ComfyUI's own Python (the music stage needs numpy).
+Usage:  python run.py PROJECT.json stills | clips [--draft] [--only s1,s2]
                        | paintout --only s4 --instruction "remove the logo from the mug" | music | finish | all
-State (chosen files, verdicts) is written next to the project JSON as <name>.state.json."""
-import re, argparse, json, os, sys, time, urllib.request, urllib.error, uuid, shutil, subprocess, glob
+State (chosen files, seeds, BPM) is written next to the project JSON as <name>.state.json."""
+import argparse, json, os, sys, time, urllib.request, urllib.error, uuid, shutil, subprocess, glob
 S = os.environ.get("COMFY", "http://127.0.0.1:8188")
 SHARED = os.path.expanduser(os.environ.get("COMFY_SHARED", "~/ComfyUI-Shared"))
 SNAP = os.path.expanduser(os.environ.get("LTX_SNAP", ""))   # local snapshot folder of dgrauet/ltx-2.3-mlx-q8 (a repo id triggers a huge download)
 ACE_ROOT = os.path.expanduser(os.environ.get("ACE_ROOT", "~/ACE-Step-1.5"))
 ACE_CK = os.path.expanduser(os.environ.get("ACE_CK", os.path.join(ACE_ROOT, "checkpoints")))
-OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def post(path, obj):
@@ -69,12 +69,6 @@ def g_clip(p, s, still, seed, prompt, draft, last=None):
         g["4"] = {"class_type": "LoadImage", "inputs": {"image": last}}; g["3"]["inputs"]["last_image"] = ["4", 0]
     return g
 
-def g_audit(p, s, video):
-    return {"1": {"class_type": "LoadVideo", "inputs": {"file": video}},
-            "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}},
-            "3": {"class_type": "ClipAuditor", "inputs": {"images": ["2", 0], "shot": s["motion"], "characters": p.p.get("characters", ""),
-                  "model": p.p.get("auditor_model", "qwen3-vl:8b-instruct"), "frames": 6, "pass_score": 7, "ollama_url": OLLAMA}}}
-
 def cmd_stills(p, a):
     sheet = []
     for s in p.shots(a.only):
@@ -103,38 +97,7 @@ def cmd_clips(p, a):
         if s.get("flf") and not p.state.get(s["id"], {}).get("last_still"):
             outs = run(g_still(p, s, prompt=s["flf"] + " " + p.p.get("look", "")), "last-frame " + s["id"])
             p.state[s["id"]]["last_still"] = to_input(files_of(outs, 2)[-1], "%s_%s_last.png" % (p.name, s["id"])); p.save()
-        render_clip(p, s, a.draft, s.get("seed", 42), s["motion"])
-
-def audit_one(p, s, path):
-    name = to_input(path, "%s_audit_%s.mp4" % (p.name, s["id"]))
-    outs = run(g_audit(p, s, name), "audit " + s["id"])
-    v = json.loads(outs["3"]["text"][0])
-    # client-side re-filter so a node that has not been reloaded still gives the right verdict: drop "no problem found" filler entries
-    v["issues"] = [i for i in v.get("issues", []) if not re.match(r"^(no|none|n/a|not applicable|all)\b", str(i.get("detail", "")).strip().lower()) and "acceptable" not in str(i.get("detail", "")).lower()]
-    bad = {"logo", "garbled_text", "prop_vanish_or_float"}
-    v["pass"] = int(v.get("score", 0)) >= 7 and not any(i.get("type") in bad for i in v["issues"])
-    return v
-
-def cmd_audit(p, a):
-    forced = dict(kv.split("=", 1) for kv in (a.video or []))
-    for s in p.shots(a.only):
-        st = p.state.setdefault(s["id"], {}); path = forced.get(s["id"]) or st.get("clip")
-        if not path: print("no clip for", s["id"]); continue
-        v = audit_one(p, s, path); hist = [{"clip": path, "verdict": v}]
-        print(s["id"], json.dumps(v, indent=1)[:1500])
-        tries = 0
-        while not v["pass"] and tries < a.tries:
-            tries += 1
-            avoid = "; ".join(i["detail"] for i in v.get("issues", [])[:4])
-            prompt = s["motion"] + " Keep every prop solid and in hand, keep faces fully in frame, no text, no logos. Avoid: " + avoid
-            path = render_clip(p, s, False, s.get("seed", 42) + 101 * tries, prompt)
-            v = audit_one(p, s, path); hist.append({"clip": path, "verdict": v}); print(s["id"], "retry", tries, v["pass"], v.get("score"), v.get("summary"))
-        best = max(hist, key=lambda h: (h["verdict"]["pass"], h["verdict"].get("score", 0)))
-        if forced.get(s["id"]) and tries == 0:
-            st.setdefault("audit_checks", []).extend(hist)   # --video only inspects; it never replaces the chosen clip
-        else:
-            st["clip"] = best["clip"]; st["audit"] = hist
-        p.save()
+        render_clip(p, s, a.draft, s.get("clip_seed", s.get("seed", 42)), s["motion"])
 
 def cmd_paintout(p, a):
     for s in p.shots(a.only):
@@ -211,11 +174,11 @@ def cmd_finish(p, a):
     outs = run(g, "finish"); f = files_of(outs, 83)[-1]; dst = os.path.join(p.dir, p.name + "_final.mp4"); shutil.copy(f, dst); print("FINAL", dst)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("project"); ap.add_argument("cmd", choices=["stills", "clips", "audit", "paintout", "music", "finish", "all"])
-    ap.add_argument("--only"); ap.add_argument("--draft", action="store_true"); ap.add_argument("--tries", type=int, default=2)
-    ap.add_argument("--video", action="append"); ap.add_argument("--instruction", default="Remove any logo or text from the device; plain surface.")
+    ap = argparse.ArgumentParser(); ap.add_argument("project"); ap.add_argument("cmd", choices=["stills", "clips", "paintout", "music", "finish", "all"])
+    ap.add_argument("--only"); ap.add_argument("--draft", action="store_true")
+    ap.add_argument("--instruction", default="Remove any logo or text from the device; plain surface.")
     a = ap.parse_args(); p = P(a.project)
-    steps = {"stills": cmd_stills, "clips": cmd_clips, "audit": cmd_audit, "paintout": cmd_paintout, "music": cmd_music, "finish": cmd_finish}
+    steps = {"stills": cmd_stills, "clips": cmd_clips, "paintout": cmd_paintout, "music": cmd_music, "finish": cmd_finish}
     if a.cmd == "all":
-        for c in ("music", "clips", "audit", "finish"): steps[c](p, a)
+        for c in ("music", "clips", "finish"): steps[c](p, a)
     else: steps[a.cmd](p, a)

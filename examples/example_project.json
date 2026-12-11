@@ -1,30 +1,68 @@
 {
- "name": "bakery_morning",
- "characters": "Baker: a woman in her forties with short grey curly hair, round tortoiseshell glasses, a flour-dusted navy apron over a white linen shirt. Setting: a small neighbourhood bakery at dawn, pale oak shelves, a stone counter, wicker baskets of bread, a large window with soft blue morning light, no signage, no readable letters.",
- "look": "Cinematic 35mm photograph, soft dawn window light with warm tungsten fill, shallow depth of field, gentle film grain, natural colours, no text, no logos.",
- "stills": {"model": "z-image-turbo (mflux q4)", "w": 576, "h": 1024, "steps": 8},
+ "name": "singapore_day",
+ "characters": "Mei: a Singaporean Chinese woman in her early thirties with a sleek black chin-length bob, small gold stud earrings and a sage-green linen shirt. Arjun: a Singaporean Indian man in his early thirties with short wavy black hair, a neat short beard and a plain navy shirt. Aisyah: a Singaporean Malay woman in her late twenties wearing a dusty-rose hijab and a cream blouse. Kopi: milky caramel-brown coffee in a plain white ceramic cup on a white saucer, no foam, no latte art. No signage, no brands and no readable letters anywhere.",
+ "look": "Cinematic 35mm photograph, natural light, rich tropical greens and warm highlights, shallow depth of field, gentle film grain, contemporary editorial realism, plain unbranded surfaces, no text, no letters, no logos.",
+ "stills": {
+  "model": "z-image-turbo (mflux q4)",
+  "w": 576,
+  "h": 1024,
+  "steps": 8
+ },
  "fps": 24,
- "duration": 12,
+ "duration": 15,
  "width": 1080,
  "height": 1920,
  "lufs": -14,
  "upscaler": "RealESRGAN_x2plus.pth",
- "auditor_model": "qwen3-vl:8b-instruct",
  "overlay_html": "examples/overlay/overlay.html",
- "music": {"caption": "Warm acoustic folk instrumental, fingerpicked guitar, soft brushed drums, light glockenspiel, hopeful morning mood", "bpm": 96, "seed": 11, "path": null},
+ "music": {
+  "caption": "Uplifting modern city-pop instrumental, warm electric piano, clean funk guitar, crisp drums, round bass, soft marimba, optimistic tropical morning mood",
+  "bpm": 96,
+  "seed": 11,
+  "path": null
+ },
  "shots": [
-  {"id": "s1",
-   "still": "Close-up of the baker's flour-dusted hands folding a round of bread dough on a stone counter, a cloud of flour in the window light.",
-   "motion": "Close-up. The hands press and fold the dough twice, flour drifting up through the light. The camera remains static. Soft thud of dough, quiet room tone.",
-   "seed": 42, "beats": 4, "trim_start": 2},
-  {"id": "s2",
-   "still": "Medium shot. A woman in her forties with short grey curly hair, round tortoiseshell glasses, a flour-dusted navy apron over a white linen shirt slides a wooden peel of golden loaves out of a brick oven, steam rising.",
-   "motion": "Medium shot. The baker pulls the peel out of the oven and steam rolls off the golden loaves; she smiles at them. The camera slowly pushes in. Oven door creak, crackle of crust.",
-   "seed": 42, "beats": 4, "trim_start": 2},
-  {"id": "s3",
-   "still": "Close-up of a hand holding a warm round loaf just above a wicker basket on a stone counter, window light behind.",
-   "motion": "Close-up. The hand lowers the loaf until it rests in the basket, then lets go. The camera remains static. A soft rustle of wicker.",
-   "flf": "Close-up of a warm round loaf resting in a wicker basket on a stone counter, the hand just lifted away, window light behind.",
-   "seed": 42, "beats": 4, "trim_start": 2}
+  {
+   "id": "s1",
+   "still": "Low-angle view in Singapore at sunrise of the upper floors of restored pastel heritage shophouses, mint, coral and butter yellow, with tall louvred wooden shutters and ornate plaster, and behind them sleek modern glass towers wrapped in hanging tropical gardens, palm fronds framing the top edge, pale gold sky. Upper storeys only, no street, no shops, no people.",
+   "motion": "Low-angle wide shot at sunrise. Palm fronds sway gently in the breeze, thin clouds drift slowly behind the glass towers and golden light warms the pastel shutters. Locked-off camera, static framing. Soft birdsong and a quiet morning breeze.",
+   "seed": 42,
+   "beats": 4,
+   "trim_start": 2
+  },
+  {
+   "id": "s2",
+   "still": "Close-up of a barista's hand and forearm in a rolled white sleeve firmly gripping the black handle of a tall polished steel coffee pot with a very long thin tapering spout, upper left of the frame, tilting it to pour a thin smooth stream of opaque milky caramel-brown coffee into a plain white ceramic cup already three-quarters full of the same opaque milky caramel-brown coffee, on a white saucer, on a pale terrazzo counter in a bright modern Singapore coffee bar, gentle steam rising in morning sunlight, leafy green plants softly blurred behind. The stream and the coffee in the cup are exactly the same milky brown colour.",
+   "motion": "Close-up. The barista's hand holds the steel pot steady and a smooth thin stream of milky caramel-brown coffee pours continuously into the white cup, steam curling up through the sunlight. The hand, pot and cup stay still and the barista does not move. Locked-off camera, static framing. The sound of coffee pouring and quiet cafe ambience.",
+   "seed": 7,
+   "beats": 4,
+   "trim_start": 2,
+   "clip_seed": 412
+  },
+  {
+   "id": "s3",
+   "still": "Medium portrait of one woman sitting alone: a Singaporean Chinese woman in her early thirties with a sleek black chin-length bob, small gold stud earrings and a sage-green linen shirt. Behind her the whole background is a dense wall of lush green tropical leaves in soft focus, and bright window sunlight falls from the left. She smiles softly with her eyes lowered to a plain white ceramic cup of milky caramel-brown coffee on a white saucer on a white marble table, next to a white plate of kaya toast, two slices of thin crisp brown toast pressed together as a sandwich with a visible layer of caramel-brown coconut jam and a slab of cold butter between them, cut into neat rectangles. She is the only person in the picture.",
+   "motion": "Medium shot. The woman sits still and relaxed, then slowly lifts her gaze and turns her face toward the bright window on the left with a soft closed-mouth smile, her hair moving slightly. The coffee cup and the toast rest untouched on the table in front of her while thin steam rises from the cup. Locked-off camera, static framing. Quiet cafe ambience.",
+   "seed": 21,
+   "beats": 4,
+   "trim_start": 0,
+   "clip_seed": 122
+  },
+  {
+   "id": "s4",
+   "still": "Close-up of a neat row of Singapore chicken satay on thin bamboo skewers over glowing orange charcoal at dusk: small thin flat strips of golden turmeric-marinated chicken, fully cooked, deeply caramelised and charred at the edges, glossy, drifting smoke and tiny embers, deep blue evening and warm round bokeh lights behind. Food only.",
+   "motion": "Close-up. The satay skewers sizzle over glowing charcoal, small flames flicker, smoke drifts upward and tiny embers float. The skewers stay still. Locked-off camera, static framing. Sizzling and crackling charcoal.",
+   "seed": 7,
+   "beats": 4,
+   "trim_start": 2
+  },
+  {
+   "id": "s5",
+   "still": "Medium shot of three friends laughing together at a wooden table in a lush rooftop garden in Singapore at blue hour: a Singaporean Chinese woman in her early thirties with a sleek black chin-length bob, small gold stud earrings and a sage-green linen shirt in the middle, a Singaporean Indian man in his early thirties with short wavy black hair, a neat short beard and a plain navy shirt on the left, and a Singaporean Malay woman in her late twenties wearing a dusty-rose hijab and a cream blouse on the right, bare wrists, a white plate of chicken satay skewers on the table, warm string lights above, tall tropical plants behind them and beyond the plants only soft round out-of-focus city lights. All three faces fully in frame.",
+   "motion": "Medium shot at blue hour. The three friends laugh together and turn to look at each other, string lights sway slightly and the city lights shimmer behind them. Locked-off camera, static framing. Warm laughter and a distant city hum.",
+   "seed": 7,
+   "beats": 4,
+   "trim_start": 2
+  }
  ]
 }
